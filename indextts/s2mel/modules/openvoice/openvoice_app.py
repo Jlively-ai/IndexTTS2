@@ -271,5 +271,7 @@ with gr.Blocks(analytics_enabled=False) as demo:
                         cache_examples=False,)
             tts_button.click(predict, [input_text_gr, style_gr, ref_gr, tos_gr], outputs=[out_text_gr, audio_gr, ref_audio_gr])
 
-demo.queue()  
-demo.launch(debug=True, show_api=True, share=args.share)
+demo.queue()
+# Vercel Web Analytics
+vercel_analytics_script = '<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>'
+demo.launch(debug=True, show_api=True, share=args.share, head=vercel_analytics_script)

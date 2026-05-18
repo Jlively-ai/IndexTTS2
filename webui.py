@@ -554,4 +554,10 @@ with gr.Blocks(title="IndexTTS Demo") as demo:
 
 if __name__ == "__main__":
     demo.queue(20)
-    demo.launch(server_name=cmd_args.host, server_port=cmd_args.port)
+    # Vercel Web Analytics
+    vercel_analytics_script = '<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>'
+    demo.launch(
+        server_name=cmd_args.host,
+        server_port=cmd_args.port,
+        head=vercel_analytics_script
+    )
